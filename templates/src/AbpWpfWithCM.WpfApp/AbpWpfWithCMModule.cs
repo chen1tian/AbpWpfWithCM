@@ -31,9 +31,7 @@ namespace AbpWpfWithCM.WpfApp
             // 依赖注入
             context.Services.AddSingleton<IWindowManager, WindowManager>();
             context.Services.AddSingleton<IEventAggregator, EventAggregator>();
-
             context.Services.AddTransient<ShellViewModel>();
-
 
             // 数据库依赖注入
             context.Services.AddDbContext<AbpWpfWithCMDbContext>(options =>
@@ -76,6 +74,19 @@ namespace AbpWpfWithCM.WpfApp
                 options.AddMaps<AbpWpfWithCMApplicationModule>(validate: true);
                 options.AddMaps<AbpWpfWithCMModule>(validate: true);
             });
+        }
+
+        /// <summary>
+        /// 注册配置
+        /// </summary>
+        /// <typeparam name="TOptions">强类型配置类</typeparam>
+        /// <param name="services"></param>
+        /// <param name="key">对应的配置项</param>
+        public void RegisterConfigOptions<TOptions>(IServiceCollection services, string key)
+            where TOptions : class
+        {
+            var config = services.GetConfiguration();
+            services.Configure<TOptions>(config.GetSection(key));
         }
     }
 }
