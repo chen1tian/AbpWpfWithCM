@@ -44,12 +44,16 @@ namespace AbpWpfWithCM.WpfApp
         public ObservableCollection<IModule> Modules { get; set; } = new ObservableCollection<IModule>();
 
         /// <summary>
-        /// 是
+        /// 初始化模块
         /// </summary>
         /// <param name="serviceProvider"></param>
         private void InitModules(IServiceProvider serviceProvider)
         {
-            AddModule<TestViewModel>(serviceProvider);
+            Task.Run(() =>
+            {
+                // 在这里增加模块
+                AddModule<TestViewModel>(serviceProvider);
+            });
         }
 
         /// <summary>

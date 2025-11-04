@@ -71,8 +71,11 @@ namespace AbpWpfWithCM.WpfApp
         /// </summary>
         private void AutoMigration()
         {
-            var dbContext = _abpApplication.ServiceProvider.GetRequiredService<AbpWpfWithCMDbContext>();
-            EfMigrateMiddleWare.MigrationDb(dbContext);
+            Task.Run(() =>
+            {
+                var dbContext = _abpApplication.ServiceProvider.GetRequiredService<AbpWpfWithCMDbContext>();
+                EfMigrateMiddleWare.MigrationDb(dbContext);
+            });
         }
 
         protected override object GetInstance(Type service, string key)
