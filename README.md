@@ -1,3 +1,5 @@
+
+
 # AbpWpfWithCM
 
 Abp Wpf项目模板，使用Caliburn.Micro作为MVVM框架，使用MaterialDesignInXamlToolkit作为UI框架。
@@ -34,7 +36,7 @@ public interface IDataService : ITransientDependency
     List<string> GetData();
 }
 
-public class DataService : ITransientDependency
+public class DataService : IDataService
 {
     public List<string> GetData()
     {
